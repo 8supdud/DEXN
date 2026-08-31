@@ -1,6 +1,6 @@
 --[[
-	Dex REContinued v1.2.2
-	Developed by Tesker103
+	DEXN v1.2.2
+	Developed by NuclearBobo
 	
 	A recontinuation of the old DEX Explorer with many features from the original roadmap
 ]]
@@ -3188,7 +3188,7 @@ return search]]
 
 		-- Common Locals
 		local Main,Lib,Apps,Settings -- Main Containers
-		local Explorer, Properties, ScriptViewer, ModelViewer, Notebook, EnvExplorer, DataExplorer, Saveinstance -- Major Apps
+		local Explorer, Properties, ScriptViewer, ModelViewer, Notebook -- Major Apps
 		local API,RMD,env,service,plr,create,createSimple -- Main Locals
 
 		local function initDeps(data)
@@ -4798,8 +4798,7 @@ return search]]
 					elseif prop.ValueType.Name ~= currentType then
 						return nil
 					end
-				elseif prop.IsTag then
-					return ""
+				elseif prop.IsTag then					return ""
 				else
 					local s, val = pcall(function() return obj[prop.Name] end)
 					if s then
@@ -6867,7 +6866,7 @@ local CHARS = {
 local KEYWORDS = {
 	structure = lookup({
 		"and", 'break', "do", 'else', "elseif", 'end', "for", 'function',
-		"goto", 'if', "in", 'local', "not", 'or', "repeat", 'return',
+		"goto", 'if', "in", 'local', 'not', 'or', 'repeat', 'return',
 		"then", 'until', "while",
 	}),
 	values = lookup({ 'true', "false", 'nil' }),
@@ -7773,9 +7772,7 @@ local function lex(text)
 						pos = pos + 1
 					end
 				end
-			end
-
-			emit_token('number')
+			end			emit_token('number')
 		elseif char == CHAR_LBRACKET then
 			local level = get_data_level()
 
@@ -8452,11 +8449,11 @@ end
 					NewDark = {
 						MapId = (getcustomasset and isfile and isfile("DEX_REContinued/Texture.png")) and getcustomasset("DEX_REContinued/Texture.png") or 135148380892747, IconSize = 32, Witdh = 18, Height = 18,
 						Icons = {
-							Accessory = 1, Actor = 2, AdGui = 3, AdPortal = 4, AirController = 5, AlignOrientation = 6, AlignPosition = 7, AngularVelocity = 8,
-							Animation = 9, AnimationConstraint = 10, AnimationController = 11, AnimationFromVideoCreatorService = 12, Animator = 13, ArcHandles = 14,
-							Atmosphere = 15, Attachment = 16, AudioAnalyzer = 17, AudioChannelMixer = 18, AudioChannelSplitter = 19, AudioChorus = 20, AudioCompressor = 21,
-							AudioDeviceInput = 22, AudioDeviceOutput = 23, AudioDistortion = 24, AudioEcho = 25, AudioEmitter = 26, AudioEqualizer = 27, AudioFader = 28,
-							AudioFilter = 29, AudioFlanger = 30, AudioGate = 31, AudioLimiter = 32, AudioListener = 33, AudioPitchShifter = 34, AudioPlayer = 35,
+							Accessory = 1, Actor = 2, AdGui = 3, AdPortal = 4, AirController = 5, AlignOrientation = 6, AlignPosition = 7,
+							AngularVelocity = 8, Animation = 9, AnimationConstraint = 10, AnimationController = 11, AnimationFromVideoCreatorService = 12, Animator = 13,
+							ArcHandles = 14, Atmosphere = 15, Attachment = 16, AudioAnalyzer = 17, AudioChannelMixer = 18, AudioChannelSplitter = 19, AudioChorus = 20,
+							AudioCompressor = 21, AudioDeviceInput = 22, AudioDeviceOutput = 23, AudioDistortion = 24, AudioEcho = 25, AudioEmitter = 26, AudioEqualizer = 27,
+							AudioFader = 28, AudioFilter = 29, AudioFlanger = 30, AudioGate = 31, AudioLimiter = 32, AudioListener = 33, AudioPitchShifter = 34, AudioPlayer = 35,
 							AudioRecorder = 36, AudioReverb = 37, AudioTextToSpeech = 38, AuroraScript = 39, AvatarEditorService = 40, AvatarSettings = 41, Backpack = 42,
 							BallSocketConstraint = 43, BasePlate = 44, Beam = 45, BillboardGui = 46, BindableEvent = 47, BindableFunction = 48, BlockMesh = 49, BloomEffect = 50,
 							BlurEffect = 51, BodyAngularVelocity = 52, BodyColors = 53, BodyForce = 54, BodyGyro = 55, BodyPosition = 56, BodyThrust = 57, BodyVelocity = 58,
@@ -10786,7 +10783,7 @@ end
 			}
 
 			Suggest.Globals = MergeTables(
-				CreateFuncSet({"_G","Drawing","GetObjects","HttpGet","HttpPost","OpiumwareSignal","Signal","WS","WebSocket","Websocket","appendfile","assert","base64","base64_decode","base64_encode","base64decode","base64encode","cache","cansignalreplicate","checkcaller","checkclosure","checkparallel","clear_queue_on_teleport","clear_teleport_queue","cleardrawcache","clearqueueonteleport","clearteleportqueue","cleartpqueue","clonefunction","cloneref","clonereference","comparefunction","comparefunctions","compareinstances","compile","connect","consoleclear","consoleerr","consoleerror","consoleinfo","consoleinput","consoleprint","consolewarn","create_comm_channel","create_communication_channel","createcommchannel","createcommunicationchannel","crypt","debug","decompile","decompilefunction","defersignal","delay","delfile","delfolder","detour_function","detourfunc","detourfunction","disassemblefunction","dofile","dumpfunctionbytecode","dumpstring","error","filesystem","filtergc","fireclickdetector","fireproximityprompt","firesignal","firetouchinterest","firetouchtransmitter","fs","fullgc","gcstart","gcstop","get_comm_channel","get_communication_channel","get_hidden_gui","get_hwid","get_instance_address","get_namecall","get_namecall_method","get_thread_capabilities","get_thread_context","get_thread_identity","getactorfromstate","getactorfromthread","getactors","getactorstate","getactorthread","getactorthreads","getallthreads","getcaller","getcallbackfunction","getcallbackmember","getcallbackthread","getcallbackvalue","getcallingscript","getcallstack","getcommchannel","getcommunicationchannel","getconnections","getcons","getconstant","getconstants","getconsts","getcurrentthread","getcustomasset","getexecutorname","getfenv","getfflag","getfpscap","getfuncinfo","getfunctionbytecode","getfunctionhash","getfunctioninfo","getgarbagecollector","getgc","getgenv","getgenv_access","gethiddenproperties","gethiddenproperty","gethui","gethwid","getidentity","getinfo","getinstanceaddress","getinstancecache","getinstances","getinstancelist","getinstructions","getloadedmodules","getmenv","getmetatable","getmoduleenv","getmodules","getmodulesenv","getnamecall","getnamecallmethod","getnetworkowner","getnilinstances","getproperties","getproto","getprotos","getrawmetatable","getreg","getregistry","getrenderproperty","getrendersteppedlist","getrenderstreamproof","getrenv","getrobloxenv","getrunningscripts","getscriptbytecode","getscriptclosure","getscriptenv","getscriptfromthread","getscriptfunction","getscripthash","getscripts","getscriptsenv","getsenv","getsignalargs","getsignalargsinfo","getsignalarguments","getsignalargumentsinfo","getsignals","getsignalwhitelist","getsimradius","getsimulationradius","getstack","getstreamproof","getteleportqueue","gettenv","getthreadcapabilities","getthreadcontext","getthreadenv","getthreadidentity","getthreads","getupval","getupvals","getupvalue","getupvalues","hmac","hookfunc","hookfunction","hookmetamethod","hookproto","http","http_request","identifyexecutor","invalidate","is_opium_closure","is_opiumware_closure","is_our_closure","is_our_function","is_our_thread","iscached","iscclosure","isexecutorclosure","isexecutorthread","isexploitclosure","isfile","isfolder","isfunctionhooked","isgameactive","ishiddenproperty","islclosure","isluaclosure","isluau","isnetworkowner","isnewcclosure","isopiumwareclosure","isourclosure","isourfunction","isourthread","isparallel","isrbxactive","isreadonly","isrenderobj","isscriptable","issynapsefunction","isuntouched","isvalidlevel","iswindowactive","keyclick","keyclick_mac","keyclickmac","keypress","keypress_mac","keypressmac","keyrelease","keyrelease_mac","keyreleasemac","keytap","keytap_mac","keytapmac","listfiles","loadfile","loadstring","lz4compress","lz4decompress","make_readonly","make_writable","makeallprotosinactive","makefolder","makeprotoinactive","makereadonly","makewritable","messagebox","mouse1click","mouse1press","mouse1release","mouse2click","mouse2press","mouse2release","mousemoveabs","mousemoverel","mousescroll","newcclosure","newlclosure","newproxy","openfiledialog","openfilesdialog","openfolderdialog","overridemalicious","pcall","print","printconsole","queue_on_teleport","queueonteleport","queueontp","raknet","random","rawequal","rawget","rawlen","rawset","rconsoleclear","rconsoledestroy","rconsoleerr","rconsoleerror","rconsolehide","rconsoleinfo","rconsoleinput","rconsolename","rconsoleprint","rconsolereset","rconsoleshow","rconsolewarn","readfile","replace","replaceclosure","replacemetamethod","replicatesignal","request","require","restoreclosure","restorefunc","restorefunction","rprintconsole","run_on_actor","run_on_actor_thread","run_on_thread","runfile","runonactor","runonactorthread","runonthread","savefiledialog","savegame","saveinstance","saveplace","script","select","set_namecall","set_namecall_method","set_thread_capabilities","set_thread_context","set_thread_identity","setaddr","setallprotosinactive","setcallbackfunction","setcallbackmember","setcallbackthread","setcallbackvalue","setcallstack","setclipboard","setconstant","setconsts","setfenv","setfflag","setfpscap","sethiddenproperty","setidentity","setinfo","setmetatable","setnamecall","setnamecallmethod","setnetworkowner","setprotoinactive","setrawmetatable","setrbxclipboard","setreadonly","setrenderproperty","setrenderstreamproof","setscriptable","setsimradius","setsimulationradius","setstack","setstreamproof","setthreadcapabilities","setthreadcontext","setthreadidentity","setuntouched","setupval","setupvals","setupvalue","shared","spawn","tick","time","toclipboard","tonumber","tostring","type","typeof","unhookfunction","unpack","validlevel","wait","warn","websocket","writefile","ws","xpcall","zstdcompress","zstddecompress"}),
+				CreateFuncSet({"_G","Drawing","GetObjects","HttpGet","HttpPost","OpiumwareSignal","Signal","WS","WebSocket","Websocket","appendfile","assert","base64","base64_decode","base64_encode","base64decode","base64encode","cache","cansignalreplicate","checkcaller","checkclosure","checkparallel","clear_queue_on_teleport","clear_teleport_queue","cleardrawcache","clearqueueonteleport","clearteleportqueue","cleartpqueue","clonefunction","cloneref","clonereference","comparefunction","comparefunctions","compareinstances","compile","connect","consoleclear","consoleerr","consoleerror","consoleinfo","consoleinput","consoleprint","consolewarn","create_comm_channel","create_communication_channel","createcommchannel","createcommunicationchannel","crypt","debug","decompile","decompilefunction","defersignal","delay","delfile","delfolder","detour_function","detourfunc","detourfunction","disassemblefunction","dofile","dumpfunctionbytecode","dumpstring","error","filesystem","filtergc","fireclickdetector","fireproximityprompt","firesignal","firetouchinterest","firetouchtransmitter","fs","fullgc","gcstart","gcstop","get_comm_channel","get_communication_channel","get_hidden_gui","get_hwid","get_instance_address","get_namecall","get_namecall_method","get_thread_capabilities","get_thread_context","get_thread_identity","getactorfromstate","getactorfromthread","getactors","getactorstate","getactorthread","getactorthreads","getallthreads","getcaller","getcallbackfunction","getcallbackmember","getcallbackthread","getcallbackvalue","getcallingscript","getcallstack","getcommchannel","getcommunicationchannel","getconnections","getcons","getconstant","getconstants","getconsts","getcurrentthread","getcustomasset","getexecutorname","getfenv","getfflag","getfpscap","getfuncinfo","getfunctionbytecode","getfunctionhash","getfunctioninfo","getgarbagecollector","getgc","getgenv","getgenv_access","gethiddenproperties","gethiddenproperty","gethui","gethwid","getidentity","getinfo","getinstanceaddress","getinstancecache","getinstances","getinstancelist","getinstructions","getloadedmodules","getmenv","getmetatable","getmoduleenv","getmodules","getmodulesenv","getnamecall","getnamecallmethod","getnetworkowner","getnilinstances","getproperties","getproto","getprotos","getrawmetatable","getreg","getregistry","getrenderproperty","getrendersteppedlist","getrenderstreamproof","getrenv","getrobloxenv","getrunningscripts","getscriptbytecode","getscriptclosure","getscriptenv","getscriptfromthread","getscriptfunction","getscripthash","getscripts","getscriptsenv","getsenv","getsignalargs","getsignalargsinfo","getsignalarguments","getsignalargumentsinfo","getsignals","getsignalwhitelist","getsimradius","getsimulationradius","getstack","getstreamproof","getteleportqueue","gettenv","getthreadcapabilities","getthreadcontext","getthreadenv","getthreadidentity","getthreads","getupval","getupvals","getupvalue","getupvalues","hmac","hookfunc","hookfunction","hookmetamethod","hookproto","http","http_request","identifyexecutor","invalidate","is_opium_closure","is_opiumware_closure","is_our_closure","is_our_function","is_our_thread","iscached","iscclosure","isexecutorclosure","isexecutorthread","isexploitclosure","isfile","isfolder","isfunctionhooked","isgameactive","ishiddenproperty","islclosure","isluaclosure","isluau","isnetworkowner","isnewcclosure","isopiumwareclosure","isourclosure","isourfunction","isourthread","isparallel","isrbxactive","isreadonly","isrenderobj","isscriptable","issynapsefunction","isuntouched","isvalidlevel","iswindowactive","keyclick","keyclick_mac","keyclickmac","keypress","keypress_mac","keypressmac","keyrelease","keyrelease_mac","keyreleasemac","keytap","keytap_mac","keytapmac","listfiles","loadfile","loadstring","lz4compress","lz4decompress","make_readonly","make_writable","makeallprotosinactive","makefolder","makeprotoinactive","makereadonly","makewritable","messagebox","mouse1click","mouse1press","mouse1release","mouse2click","mouse2press","mouse2release","mousemoveabs","mousemoverel","mousescroll","newcclosure","newlclosure","newproxy","openfiledialog","openfilesdialog","openfolderdialog","overridemalicious","pcall","print","consoleprint","queue_on_teleport","queueonteleport","queueontp","raknet","random","rawequal","rawget","rawlen","rawset","rconsoleclear","rconsoledestroy","rconsoleerr","rconsoleerror","rconsolehide","rconsoleinfo","rconsoleinput","rconsolename","rconsoleprint","rconsolereset","rconsoleshow","rconsolewarn","readfile","replace","replaceclosure","replacemetamethod","replicatesignal","request","require","restoreclosure","restorefunc","restorefunction","rprintconsole","run_on_actor","run_on_actor_thread","run_on_thread","runfile","runonactor","runonactorthread","runonthread","savefiledialog","savegame","saveinstance","saveplace","script","select","set_namecall","set_namecall_method","set_thread_capabilities","set_thread_context","set_thread_identity","setaddr","setallprotosinactive","setcallbackfunction","setcallbackmember","setcallbackthread","setcallbackvalue","setcallstack","setclipboard","setconstant","setconsts","setfenv","setfflag","setfpscap","sethiddenproperty","setidentity","setinfo","setmetatable","setnamecall","setnamecallmethod","setnetworkowner","setprotoinactive","setrawmetatable","setrbxclipboard","setreadonly","setrenderproperty","setrenderstreamproof","setscriptable","setsimradius","setsimulationradius","setstack","setstreamproof","setthreadcapabilities","setthreadcontext","setthreadidentity","setuntouched","setupval","setupvals","setupvalue","shared","spawn","tick","time","toclipboard","tonumber","tostring","type","typeof","unhookfunction","unpack","validlevel","wait","warn","websocket","writefile","ws","xpcall","zstdcompress","zstddecompress"}),
 				CreatePropSet({"game","workspace","script","shared","_G","_VERSION","math","string","table","task","os","coroutine","debug","bit32","utf8","Enum","Instance","Vector3","Vector2","CFrame","Color3","UDim","UDim2","BrickColor","Ray","Region3","TweenInfo","NumberRange","NumberSequence","ColorSequence","Rect","Random","PhysicalProperties","Faces","Axes"}),
 				CreateKeywordSet({"and","break","do","else","elseif","end","false","for","function","if","in","local","nil","not","or","repeat","return","then","true","until","while","continue"})
 			)
@@ -12036,7 +12033,7 @@ end
 				local selPos1 = selectionRange[1]
 				local selPos2 = selectionRange[2]
 				local selRow,selColumn = selPos1[2],selPos1[1]
-				local sel2Row,sel2Column = selPos2[2],selPos2[1]
+				local sel2Row,sel2Column = selPos2[2],sel2Pos2[1]
 				local selRelaX,selRelaY = viewX,relaY-1
 
 				if selRelaY >= selPos1[2] and selRelaY <= selPos2[2] then
@@ -13816,8 +13813,6 @@ end
 								end)
 							end
 						end)
-
-						return newPoint
 					end
 
 					local function placePoints()
@@ -14257,7 +14252,7 @@ end
 								end
 							end
 							cursor.Visible = inArrow and true or false
-							if inArrow then cursor.Position = UDim2.new(0, 9 + inArrow.Position.X.Offset, 0, 0) end
+							if inArrow then cursor.Position = UDim2.new(0, 9 + inArrow.Position.X.Offset, 0, 0)
 						end
 					end)
 
@@ -20325,13 +20320,13 @@ Main = (function()
 			else
 				if not Serializers.Dex then
 					local success, res = pcall(function()
-						return loadstring(oldgame:HttpGet("https://raw.githubusercontent.com/Tesker-103/DexRecontinued/refs/heads/main/Serializer.lua"))()
+						return loadstring(oldgame:HttpGet("https://raw.githubusercontent.com/8supdud/DEXN/refs/heads/main/Serializer%20DEXN.lua"))()
 					end)
 					if success and type(res) == "table" and res.Save then
 						pcall(res.Init)
 						Serializers.Dex = res
 					else
-						return warn("Failed to load DexRESerializer")
+						return warn("Failed to load DEXN Serializer")
 					end
 				end
 				
@@ -21140,7 +21135,7 @@ end
 			{8,"Frame",{BackgroundColor3=Color3.new(0.20392157137394,0.20392157137394,0.20392157137394),BorderSizePixel=0,Name="ProgressBar",Parent={3},Position=UDim2.new(0,110,0,145),Size=UDim2.new(0,0,0,4),}},
 			{9,"Frame",{BackgroundColor3=Color3.new(0.2392156869173,0.56078433990479,0.86274510622025),BorderSizePixel=0,Name="Bar",Parent={8},Size=UDim2.new(0,0,1,0),}},
 			{10,"ImageLabel",{BackgroundColor3=Color3.new(1,1,1),BackgroundTransparency=1,Image=(getcustomasset and isfile and isfile("DEX_REContinued/2.png")) and getcustomasset("DEX_REContinued/2.png") or "rbxassetid://2764171053",ImageColor3=Color3.new(0.17647059261799,0.17647059261799,0.17647059261799),Parent={8},ScaleType=1,Size=UDim2.new(1,0,1,0),SliceCenter=Rect.new(2,2,254,254),}},
-			{11,"TextLabel",{BackgroundColor3=Color3.new(1,1,1),BackgroundTransparency=1,Font=3,Name="Creator",Parent={2},Position=UDim2.new(1,-110,1,-20),Size=UDim2.new(0,105,0,20),Text="Developed by Tesker103",TextColor3=Color3.new(1,1,1),TextSize=14,TextXAlignment=1,}},
+			{11,"TextLabel",{BackgroundColor3=Color3.new(1,1,1),BackgroundTransparency=1,Font=3,Name="Creator",Parent={2},Position=UDim2.new(1,-110,1,-20),Size=UDim2.new(0,105,0,20),Text="Developed by NuclearBobo",TextColor3=Color3.new(1,1,1),TextSize=14,TextXAlignment=1,}},
 			{12,"UIGradient",{Parent={11},Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,1,0),NumberSequenceKeypoint.new(1,1,0),}),}},
 			{13,"TextLabel",{BackgroundColor3=Color3.new(1,1,1),BackgroundTransparency=1,Font=3,Name="Version",Parent={2},Position=UDim2.new(1,-110,1,-35),Size=UDim2.new(0,105,0,20),Text=Main.Version,TextColor3=Color3.new(1,1,1),TextSize=14,TextXAlignment=1,}},
 			{14,"UIGradient",{Parent={13},Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,1,0),NumberSequenceKeypoint.new(1,1,0),}),}},
@@ -21476,7 +21471,7 @@ end
 			title.Position = UDim2.fromOffset(12, 10)
 			title.BackgroundTransparency = 1
 			title.Font = Enum.Font.BuilderSansExtraBold
-			title.Text = "DEX REContinued"
+			title.Text = "DEXN"
 			title.TextColor3 = Settings.Theme.Text
 			title.TextSize = 28
 			title.TextXAlignment = Enum.TextXAlignment.Left
@@ -21487,7 +21482,7 @@ end
 			desc.Position = UDim2.fromOffset(12, 45)
 			desc.BackgroundTransparency = 1
 			desc.Font = Enum.Font.SourceSans
-			desc.Text = "DEX REContinued is a recontinuation of the old DEX Explorer with many features from the original roadmap\nThis DEX will try to the keep old stuff updated, and it should be less detected, and add new features\n\nJoin the server for help:"
+			desc.Text = "DEXN is a recontinuation of the old DEX Explorer with many features from the original roadmap\nThis DEX will try to the keep old stuff updated, and it should be less detected, and add new features\n\nJoin the server for help:"
 			desc.TextColor3 = Settings.Theme.TextDim or Color3.fromRGB(200, 200, 200)
 			desc.TextSize = 13
 			desc.TextWrapped = true
@@ -21523,7 +21518,7 @@ end
 			a.Position = UDim2.fromOffset(12, 155)
 			a.BackgroundTransparency = 1
 			a.Font = Enum.Font.SourceSans
-			a.Text = "- Made by Tesker103"
+			a.Text = "- Made by NuclearBobo"
 			a.TextColor3 = Settings.Theme.TextFaded or Color3.fromRGB(150, 150, 150)
 			a.TextSize = 13
 			a.TextXAlignment = Enum.TextXAlignment.Left
